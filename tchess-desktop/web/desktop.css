@@ -1,0 +1,18 @@
+/* Широкий интерфейс для компьютера. Подключается только на больших экранах с мышью. */
+#app{max-width:1120px; --b:clamp(400px, calc(100vh - 190px), 680px);}
+.pages{padding:10px 24px 32px;}
+/* меню переезжает наверх */
+.bottombar-wrap{top:10px; bottom:auto; padding:0 16px;}
+.bottombar{max-width:460px;}
+.topbar{min-height:76px;}
+.toast{bottom:32px;}
+
+#page-home:not([hidden]){display:grid; grid-template-columns:var(--b) minmax(300px,380px); grid-template-rows:repeat(7,auto) 1fr; column-gap:32px; justify-content:center; align-content:start;}
+#page-home > *{grid-column:2; min-width:0;}
+#page-home > .board-zone{grid-column:1; grid-row:1 / -1; align-self:start;}
+#page-home .board-wrap, #page-home .board-files, #page-home .board-files-top, #page-home .player-bar{max-width:var(--b); width:100%;}
+#page-home > .home-actions, #page-home > .match-actions, #page-home > .puzzle-panel{margin-top:12px;}
+
+#page-friends, #page-tournaments, #page-profile, #page-player{max-width:640px; width:100%; margin:0 auto;}
+.btn, .menu-row{cursor:pointer;}
+.btn:hover:not(:disabled), .menu-row:hover{filter:brightness(1.12);}
