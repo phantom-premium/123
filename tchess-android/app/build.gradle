@@ -1,0 +1,38 @@
+plugins { id "com.android.application" }
+
+// Адрес сайта — одна строка в файле tchess-android/site.txt
+def appUrl = rootProject.file("site.txt").text.trim()
+if (!appUrl.startsWith("https://")) {
+    throw new GradleException("Впишите адрес сайта (https://...) в файл tchess-android/site.txt")
+}
+
+android {
+    namespace "com.blogshahmatista.tchess"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.blogshahmatista.tchess"
+        minSdk 24
+        targetSdk 35
+        versionCode((System.getenv("BUILD_NUMBER") ?: "1") as int)
+        versionName "1.0." + (System.getenv("BUILD_NUMBER") ?: "1")
+        resValue "string", "app_url", appUrl
+    }
+    // Постоянный ключ: новые версии ставятся поверх старых. Репозиторий держите закрытым.
+    signingConfigs {
+        release {
+            storeFile rootProject.file("release.p12")
+            storePassword "f30a1a002a44a598bbf718b7ff519449"
+            keyAlias "tchess"
+            keyPassword "f30a1a002a44a598bbf718b7ff519449"
+        }
+    }
+    buildTypes {
+        release { signingConfig signingConfigs.release }
+    }
+    compileOptions {
+        encoding "UTF-8"
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
