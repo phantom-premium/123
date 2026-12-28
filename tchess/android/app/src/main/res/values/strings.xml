@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Бот шахматиста</string>
+    <string name="offline">Не получается открыть сайт.\nПроверьте интернет и попробуйте ещё раз.</string>
+    <string name="retry">Повторить</string>
+</resources>
